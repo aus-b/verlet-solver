@@ -1,17 +1,20 @@
 #include <Kokkos_Core.hpp>
 #include <iostream>
 #include <raylib.h>
+#include <stdio.h>
+
+#define RAYGUI_IMPLEMENTATION
+#include "raygui.h"
 
 //Integration function for the applicaiton of physical forces upon the particles
-void integrate(Kokkos::View<float*[2]> cur_pos, Kokkos::View<float*[2]> old_pos, int N) {
+void integrate(Kokkos::View<float*[2]> cur_pos, Kokkos::View<float*[2]> old_pos, int N, float gravity) {
 
     const float dt = 1.0f / 60.0f; //Timestep 
-    const float gravity = -200.0f;
 
     //Kernel
     Kokkos::parallel_for("integrate", N, KOKKOS_LAMBDA(const int i) {
 
-        //Register the current a previous positions of the particles
+        //Register the current and previous positions of the particles
         float cx = cur_pos(i, 0);
         float cy = cur_pos(i, 1);
         float ox = old_pos(i, 0);
@@ -27,6 +30,60 @@ void integrate(Kokkos::View<float*[2]> cur_pos, Kokkos::View<float*[2]> old_pos,
 
         cur_pos(i, 0) = nx;
         cur_pos(i, 1) = ny;
+    });
+}
+
+void solve_collisions(Kokkos::View<float*[2]> cur_pos, Kokkos::View<float*[2]> old_pos, int N, float radius) {
+    Kokkos::parallel_for("collisions", N, KOKKOS_LAMBDA(const int i) {
+        float i_cx = cur_pos(i, 0);
+        float i_cy = cur_pos(i, 1);
+        float i_ox = old_pos(i, 0);
+        float i_oy = old_pos(i, 1);
+
+        for (int j = 0; j < N; ++j) {
+            if (i == j) continue;
+
+            float j_cx = cur_pos(j, 0);
+            float j_cy = cur_pos(j, 1);
+            float j_ox = old_pos(j, 0);
+            float j_oy = old_pos(j, 1);
+
+            float dx = i_cx - j_cx;
+            float dy = i_cy - j_cy;
+
+            float dist_sq = (dx * dx) + (dy * dy);
+            float min_dist = 2.0f * radius;
+
+            if (dist_sq < (min_dist * min_dist)) {
+                float dist = sqrt(dist_sq);
+                float nx = dx / dist;
+                float ny = dy / dist;
+
+                float rvx = (i_cx - i_ox) - (j_cx - j_ox);
+                float rvy = (i_cy - i_oy) - (j_cy - j_oy);
+                float v_along_normal = (rvx * nx) + (rvy * ny);
+
+                float overlap = min_dist - dist;
+                float push_x = 0.5f * overlap * nx;
+                float push_y = 0.5f * overlap * ny;
+
+                i_cx += push_x;
+                i_cy += push_y;
+
+                i_ox += push_x;
+                i_oy += push_y;
+
+                if (v_along_normal < 0.0f) {
+                    i_ox += (v_along_normal * nx);
+                    i_oy += (v_along_normal * ny);
+                }
+            }
+        }
+
+        cur_pos(i, 0) = i_cx;
+        cur_pos(i, 1) = i_cy;
+        old_pos(i, 0) = i_ox;
+        old_pos(i, 1) = i_oy;
     });
 }
 
@@ -69,15 +126,20 @@ void solve_boundaries(Kokkos::View<float*[2]> cur_pos, Kokkos::View<float*[2]> o
 int main(int argc, char* argv[]) {
     Kokkos::ScopeGuard kokkos(argc, argv);
     
-    int N = 20; //Number of paricles
+    int N = 500; //Number of paricles
     int screenWidth = 800;
     int screenHeight = 600;
-    float radius = 5.0f;
+    float radius = 5;
 
-    float startX = 10.0f;
+    float startX = 0.0f;
     float startY = 500.0f;
-    float xMom = 1.0f;
+    float xMom = 5.0f;
     float yMom = 0.0f;
+    int spacing = 10;
+    int particlesPerRow = 125; 
+
+    float gravity = -200.0f;
+
 
     //Structure of Arrays
     Kokkos::View<float*[2]> cur_pos("current_positions", N);
@@ -85,10 +147,10 @@ int main(int argc, char* argv[]) {
 
     //Initialize particles
     Kokkos::parallel_for("init_particles", N, KOKKOS_LAMBDA(const int i) {
-        cur_pos(i, 0) = startX + (i * 10);
-        cur_pos(i, 1) = startY + (i * 0);
-        old_pos(i, 0) = startX - xMom + (i * 10);
-        old_pos(i, 1) = startY - yMom + (i * 5);
+        cur_pos(i, 0) = startX + (((i % particlesPerRow) + 1) * ((radius * 2) + spacing)); 
+        cur_pos(i, 1) = startY - ((i / particlesPerRow) * ((radius * 2) + spacing));
+        old_pos(i, 0) = cur_pos(i, 0) - xMom;
+        old_pos(i, 1) = cur_pos(i, 1) - yMom;
     });
 
     //Wait until all particles are initialized
@@ -104,8 +166,9 @@ int main(int argc, char* argv[]) {
     while (!WindowShouldClose()) {
 
         //Physics
-        integrate(cur_pos, old_pos, N);
+        integrate(cur_pos, old_pos, N, gravity);
         solve_boundaries(cur_pos, old_pos, N, screenWidth, screenHeight, radius);
+        solve_collisions(cur_pos, old_pos, N, radius);
 
         //Wait for physics
         Kokkos::fence(); 
@@ -117,9 +180,14 @@ int main(int argc, char* argv[]) {
         BeginDrawing();
         ClearBackground(RAYWHITE);
 
+        //Particles
         for (int i = 0; i < N; i++) {
-            DrawCircle(h_cur_pos(i, 0), screenHeight - h_cur_pos(i, 1), radius, BLUE);
+            DrawCircle(h_cur_pos(i, 0), screenHeight - h_cur_pos(i, 1), radius, RED);
         }
+
+        //GUI
+        GuiSliderBar((Rectangle){ 80, 20, 120, 20 }, "Gravity", TextFormat("%.1f", gravity), &gravity, -1000.0f, 1000.0f);
+        GuiSliderBar((Rectangle){ 80, 50, 120, 20 }, "Radius", TextFormat("%.1f", radius), &radius, 1.0f, 50.0f);
 
         EndDrawing();
     }
