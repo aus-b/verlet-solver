@@ -18787,3 +18787,928 @@ events:
       CMAKE_SYSTEM_LIBRARY_PATH:
         - "/usr/lib/X11"
 ...
+
+---
+events:
+  -
+    kind: "find_package-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/FetchContent.cmake:2501 (find_package)"
+      - "/usr/share/cmake/Modules/FetchContent.cmake:2379 (__FetchContent_MakeAvailable_find_package)"
+      - "CMakeLists.txt:17 (FetchContent_MakeAvailable)"
+    name: "Kokkos"
+    configs:
+      -
+        filename: "Kokkos.cps"
+        kind: "cps"
+      -
+        filename: "kokkos.cps"
+        kind: "cps"
+      -
+        filename: "KokkosConfig.cmake"
+        kind: "cmake"
+      -
+        filename: "kokkos-config.cmake"
+        kind: "cmake"
+    version_request:
+      exact: false
+    settings:
+      required: "optional"
+      quiet: true
+      global: false
+      policy_scope: true
+      bypass_provider: false
+      names:
+        - "Kokkos"
+      path_suffixes:
+        - ""
+      paths:
+        CMAKE_FIND_USE_CMAKE_PATH: true
+        CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+        CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+        CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+        CMAKE_FIND_USE_INSTALL_PREFIX: true
+        CMAKE_FIND_USE_PACKAGE_ROOT_PATH: true
+        CMAKE_FIND_USE_CMAKE_PACKAGE_REGISTRY: true
+        CMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY: true
+        CMAKE_FIND_ROOT_PATH_MODE: "BOTH"
+    candidates:
+      -
+        path: "/home/austin/projects/verlet-solver/build/openmp/CMakeFiles/pkgRedirects/KokkosConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/austin/projects/verlet-solver/build/openmp/CMakeFiles/pkgRedirects/kokkos-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/austin/projects/verlet-solver/build/openmp/CMakeFiles/pkgRedirects/lib/cps/Kokkos.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/austin/projects/verlet-solver/build/openmp/CMakeFiles/pkgRedirects/lib/cps/kokkos.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/austin/projects/verlet-solver/build/openmp/CMakeFiles/pkgRedirects/share/cps/Kokkos.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/austin/projects/verlet-solver/build/openmp/CMakeFiles/pkgRedirects/share/cps/kokkos.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/austin/systems/wallpaper/KokkosConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/austin/systems/wallpaper/kokkos-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/austin/systems/wallpaper/lib/cps/Kokkos.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/austin/systems/wallpaper/lib/cps/kokkos.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/austin/systems/wallpaper/share/cps/Kokkos.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/austin/systems/wallpaper/share/cps/kokkos.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/austin/.local/KokkosConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/austin/.local/kokkos-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/austin/.local/lib/cps/Kokkos.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/austin/.local/lib/cps/kokkos.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/austin/.local/share/cps/Kokkos.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/austin/.local/share/cps/kokkos.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/condabin/KokkosConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/condabin/kokkos-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/condabin/lib/cps/Kokkos.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/condabin/lib/cps/kokkos.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/condabin/share/cps/Kokkos.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/condabin/share/cps/kokkos.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/KokkosConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/local/kokkos-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/local/lib/cps/Kokkos.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/lib/cps/kokkos.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/share/cps/Kokkos.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/share/cps/kokkos.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/KokkosConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/kokkos-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/lib/cps/Kokkos.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/lib/cps/kokkos.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/share/cps/Kokkos.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/share/cps/kokkos.cps"
+        mode: "cps"
+        reason: "no_exist"
+    found:
+      path: "/usr/lib/cmake/Kokkos/KokkosConfig.cmake"
+      mode: "config"
+      version: "5.2.2"
+    search_context:
+      ENV{PATH}:
+        - "/home/austin/systems/wallpaper/"
+        - "/home/austin/.local/bin"
+        - "/usr/condabin"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/usr/bin"
+        - "/sbin"
+        - "/bin"
+        - "/opt/cuda/bin"
+        - "/usr/bin/site_perl"
+        - "/usr/bin/vendor_perl"
+        - "/usr/bin/core_perl"
+      CMAKE_INSTALL_PREFIX: "/usr/local"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/usr"
+        - "/usr/local"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+  -
+    kind: "find_package-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/FetchContent.cmake:2501 (find_package)"
+      - "/usr/share/cmake/Modules/FetchContent.cmake:2379 (__FetchContent_MakeAvailable_find_package)"
+      - "CMakeLists.txt:26 (FetchContent_MakeAvailable)"
+    name: "raylib"
+    configs:
+      -
+        filename: "raylib.cps"
+        kind: "cps"
+      -
+        filename: "raylibConfig.cmake"
+        kind: "cmake"
+      -
+        filename: "raylib-config.cmake"
+        kind: "cmake"
+    version_request:
+      exact: false
+    settings:
+      required: "optional"
+      quiet: true
+      global: false
+      policy_scope: true
+      bypass_provider: false
+      names:
+        - "raylib"
+      path_suffixes:
+        - ""
+      paths:
+        CMAKE_FIND_USE_CMAKE_PATH: true
+        CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+        CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+        CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+        CMAKE_FIND_USE_INSTALL_PREFIX: true
+        CMAKE_FIND_USE_PACKAGE_ROOT_PATH: true
+        CMAKE_FIND_USE_CMAKE_PACKAGE_REGISTRY: true
+        CMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY: true
+        CMAKE_FIND_ROOT_PATH_MODE: "BOTH"
+    candidates:
+      -
+        path: "/home/austin/projects/verlet-solver/build/openmp/CMakeFiles/pkgRedirects/raylibConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/austin/projects/verlet-solver/build/openmp/CMakeFiles/pkgRedirects/raylib-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/austin/projects/verlet-solver/build/openmp/CMakeFiles/pkgRedirects/lib/cps/raylib.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/austin/projects/verlet-solver/build/openmp/CMakeFiles/pkgRedirects/share/cps/raylib.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/austin/systems/wallpaper/raylibConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/austin/systems/wallpaper/raylib-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/austin/systems/wallpaper/lib/cps/raylib.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/austin/systems/wallpaper/share/cps/raylib.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/austin/.local/raylibConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/austin/.local/raylib-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/austin/.local/lib/cps/raylib.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/austin/.local/share/cps/raylib.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/condabin/raylibConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/condabin/raylib-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/condabin/lib/cps/raylib.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/condabin/share/cps/raylib.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/raylibConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/local/raylib-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/local/lib/cps/raylib.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/share/cps/raylib.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/raylibConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/raylib-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/lib/cps/raylib.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/share/cps/raylib.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/lib/cmake/raylib/raylibConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+    found:
+      path: "/usr/lib/cmake/raylib/raylib-config.cmake"
+      mode: "config"
+      version: "6.2.0"
+    search_context:
+      ENV{PATH}:
+        - "/home/austin/systems/wallpaper/"
+        - "/home/austin/.local/bin"
+        - "/usr/condabin"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/usr/bin"
+        - "/sbin"
+        - "/bin"
+        - "/opt/cuda/bin"
+        - "/usr/bin/site_perl"
+        - "/usr/bin/vendor_perl"
+        - "/usr/bin/core_perl"
+      CMAKE_INSTALL_PREFIX: "/usr/local"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/usr"
+        - "/usr/local"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+...
+
+---
+events:
+  -
+    kind: "find_package-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/FetchContent.cmake:2501 (find_package)"
+      - "/usr/share/cmake/Modules/FetchContent.cmake:2379 (__FetchContent_MakeAvailable_find_package)"
+      - "CMakeLists.txt:35 (FetchContent_MakeAvailable)"
+    name: "raygui"
+    configs:
+      -
+        filename: "raygui.cps"
+        kind: "cps"
+      -
+        filename: "rayguiConfig.cmake"
+        kind: "cmake"
+      -
+        filename: "raygui-config.cmake"
+        kind: "cmake"
+    version_request:
+      exact: false
+    settings:
+      required: "optional"
+      quiet: true
+      global: false
+      policy_scope: true
+      bypass_provider: false
+      names:
+        - "raygui"
+      path_suffixes:
+        - ""
+      paths:
+        CMAKE_FIND_USE_CMAKE_PATH: true
+        CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+        CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+        CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+        CMAKE_FIND_USE_INSTALL_PREFIX: true
+        CMAKE_FIND_USE_PACKAGE_ROOT_PATH: true
+        CMAKE_FIND_USE_CMAKE_PACKAGE_REGISTRY: true
+        CMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY: true
+        CMAKE_FIND_ROOT_PATH_MODE: "BOTH"
+    candidates:
+      -
+        path: "/home/austin/projects/verlet-solver/build/openmp/CMakeFiles/pkgRedirects/rayguiConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/austin/projects/verlet-solver/build/openmp/CMakeFiles/pkgRedirects/raygui-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/austin/projects/verlet-solver/build/openmp/CMakeFiles/pkgRedirects/lib/cps/raygui.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/austin/projects/verlet-solver/build/openmp/CMakeFiles/pkgRedirects/share/cps/raygui.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/austin/systems/wallpaper/rayguiConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/austin/systems/wallpaper/raygui-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/austin/systems/wallpaper/lib/cps/raygui.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/austin/systems/wallpaper/share/cps/raygui.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/austin/.local/rayguiConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/austin/.local/raygui-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/austin/.local/lib/cps/raygui.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/austin/.local/share/cps/raygui.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/condabin/rayguiConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/condabin/raygui-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/condabin/lib/cps/raygui.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/condabin/share/cps/raygui.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/rayguiConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/local/raygui-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/local/lib/cps/raygui.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/share/cps/raygui.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/rayguiConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/raygui-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/lib/cps/raygui.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/share/cps/raygui.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/rayguiConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/raygui-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/lib/cps/raygui.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/share/cps/raygui.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/opt/cuda/rayguiConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/opt/cuda/raygui-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/opt/cuda/lib/cps/raygui.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/opt/cuda/share/cps/raygui.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/bin/site_perl/rayguiConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/bin/site_perl/raygui-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/bin/site_perl/lib/cps/raygui.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/bin/site_perl/share/cps/raygui.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/bin/vendor_perl/rayguiConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/bin/vendor_perl/raygui-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/bin/vendor_perl/lib/cps/raygui.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/bin/vendor_perl/share/cps/raygui.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/bin/core_perl/rayguiConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/bin/core_perl/raygui-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/bin/core_perl/lib/cps/raygui.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/bin/core_perl/share/cps/raygui.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/opt/rayguiConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/opt/raygui-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/opt/lib/cps/raygui.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/opt/share/cps/raygui.cps"
+        mode: "cps"
+        reason: "no_exist"
+    found: null
+    search_context:
+      ENV{PATH}:
+        - "/home/austin/systems/wallpaper/"
+        - "/home/austin/.local/bin"
+        - "/usr/condabin"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/usr/bin"
+        - "/sbin"
+        - "/bin"
+        - "/opt/cuda/bin"
+        - "/usr/bin/site_perl"
+        - "/usr/bin/vendor_perl"
+        - "/usr/bin/core_perl"
+      CMAKE_INSTALL_PREFIX: "/usr/local"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/usr"
+        - "/usr/local"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+...
+
+---
+events:
+  -
+    kind: "find_package-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/FetchContent.cmake:2501 (find_package)"
+      - "/usr/share/cmake/Modules/FetchContent.cmake:2379 (__FetchContent_MakeAvailable_find_package)"
+      - "CMakeLists.txt:35 (FetchContent_MakeAvailable)"
+    name: "raygui"
+    configs:
+      -
+        filename: "raygui.cps"
+        kind: "cps"
+      -
+        filename: "rayguiConfig.cmake"
+        kind: "cmake"
+      -
+        filename: "raygui-config.cmake"
+        kind: "cmake"
+    version_request:
+      exact: false
+    settings:
+      required: "optional"
+      quiet: true
+      global: false
+      policy_scope: true
+      bypass_provider: false
+      names:
+        - "raygui"
+      path_suffixes:
+        - ""
+      paths:
+        CMAKE_FIND_USE_CMAKE_PATH: true
+        CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+        CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+        CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+        CMAKE_FIND_USE_INSTALL_PREFIX: true
+        CMAKE_FIND_USE_PACKAGE_ROOT_PATH: true
+        CMAKE_FIND_USE_CMAKE_PACKAGE_REGISTRY: true
+        CMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY: true
+        CMAKE_FIND_ROOT_PATH_MODE: "BOTH"
+    candidates:
+      -
+        path: "/home/austin/projects/verlet-solver/build/openmp/CMakeFiles/pkgRedirects/raygui.cps"
+        mode: "none?"
+        reason: "no_exist"
+      -
+        path: "/home/austin/projects/verlet-solver/build/openmp/CMakeFiles/pkgRedirects/rayguiConfig.cmake"
+        mode: "none?"
+        reason: "no_exist"
+      -
+        path: "/home/austin/projects/verlet-solver/build/openmp/CMakeFiles/pkgRedirects/raygui-config.cmake"
+        mode: "none?"
+        reason: "no_exist"
+      -
+        path: "/home/austin/projects/verlet-solver/build/openmp/CMakeFiles/pkgRedirects/rayguiConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/austin/projects/verlet-solver/build/openmp/CMakeFiles/pkgRedirects/raygui-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/austin/projects/verlet-solver/build/openmp/CMakeFiles/pkgRedirects/lib/cps/raygui.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/austin/projects/verlet-solver/build/openmp/CMakeFiles/pkgRedirects/share/cps/raygui.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/austin/systems/wallpaper/rayguiConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/austin/systems/wallpaper/raygui-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/austin/systems/wallpaper/lib/cps/raygui.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/austin/systems/wallpaper/share/cps/raygui.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/austin/.local/rayguiConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/austin/.local/raygui-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/home/austin/.local/lib/cps/raygui.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/home/austin/.local/share/cps/raygui.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/condabin/rayguiConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/condabin/raygui-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/condabin/lib/cps/raygui.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/condabin/share/cps/raygui.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/rayguiConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/local/raygui-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/local/lib/cps/raygui.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/local/share/cps/raygui.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/rayguiConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/raygui-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/lib/cps/raygui.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/share/cps/raygui.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/rayguiConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/raygui-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/lib/cps/raygui.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/share/cps/raygui.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/opt/cuda/rayguiConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/opt/cuda/raygui-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/opt/cuda/lib/cps/raygui.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/opt/cuda/share/cps/raygui.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/bin/site_perl/rayguiConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/bin/site_perl/raygui-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/bin/site_perl/lib/cps/raygui.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/bin/site_perl/share/cps/raygui.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/bin/vendor_perl/rayguiConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/bin/vendor_perl/raygui-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/bin/vendor_perl/lib/cps/raygui.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/bin/vendor_perl/share/cps/raygui.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/bin/core_perl/rayguiConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/bin/core_perl/raygui-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/usr/bin/core_perl/lib/cps/raygui.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/usr/bin/core_perl/share/cps/raygui.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/opt/rayguiConfig.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/opt/raygui-config.cmake"
+        mode: "config"
+        reason: "no_exist"
+      -
+        path: "/opt/lib/cps/raygui.cps"
+        mode: "cps"
+        reason: "no_exist"
+      -
+        path: "/opt/share/cps/raygui.cps"
+        mode: "cps"
+        reason: "no_exist"
+    found: null
+    search_context:
+      ENV{PATH}:
+        - "/home/austin/systems/wallpaper/"
+        - "/home/austin/.local/bin"
+        - "/usr/condabin"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/usr/bin"
+        - "/sbin"
+        - "/bin"
+        - "/opt/cuda/bin"
+        - "/usr/bin/site_perl"
+        - "/usr/bin/vendor_perl"
+        - "/usr/bin/core_perl"
+      CMAKE_INSTALL_PREFIX: "/usr/local"
+      CMAKE_SYSTEM_PREFIX_PATH:
+        - "/usr/local"
+        - "/usr"
+        - "/"
+        - "/usr"
+        - "/usr/local"
+        - "/usr/X11R6"
+        - "/usr/pkg"
+        - "/opt"
+...

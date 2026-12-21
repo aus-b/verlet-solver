@@ -1,0 +1,3 @@
+/home/austin/projects/verlet-solver/build/cuda/CMakeFiles/verlet-solver.dir
+/home/austin/projects/verlet-solver/build/cuda/CMakeFiles/edit_cache.dir
+/home/austin/projects/verlet-solver/build/cuda/CMakeFiles/rebuild_cache.dir

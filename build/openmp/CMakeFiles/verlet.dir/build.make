@@ -96,17 +96,12 @@ verlet_EXTERNAL_OBJECTS =
 verlet: CMakeFiles/verlet.dir/verlet.cpp.o
 verlet: CMakeFiles/verlet.dir/build.make
 verlet: CMakeFiles/verlet.dir/compiler_depend.ts
-verlet: _deps/raylib-build/raylib/libraylib.a
-verlet: _deps/kokkos-build/containers/src/libkokkoscontainers.a
-verlet: _deps/kokkos-build/core/src/libkokkoscore.a
-verlet: /usr/lib/libgomp.so
-verlet: /usr/lib/libpthread.a
-verlet: _deps/kokkos-build/simd/src/libkokkossimd.a
-verlet: /usr/lib/libOpenGL.so
-verlet: /usr/lib/libGLX.so
-verlet: /usr/lib/libGLU.so
-verlet: /usr/lib/librt.a
-verlet: /usr/lib/libm.so
+verlet: /usr/lib/libraylib.so.6.2.0
+verlet: /usr/lib/libkokkoscontainers.so.5.2.2
+verlet: /usr/lib/libkokkosalgorithms.a
+verlet: /usr/lib/libkokkossimd.a
+verlet: /usr/lib/libkokkoscore.so.5.2.2
+verlet: /usr/lib/libhwloc.so
 verlet: CMakeFiles/verlet.dir/link.txt
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/austin/projects/verlet-solver/build/openmp/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Linking CXX executable verlet"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/verlet.dir/link.txt --verbose=$(VERBOSE)

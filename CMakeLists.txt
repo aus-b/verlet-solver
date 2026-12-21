@@ -32,7 +32,8 @@ FetchContent_Declare(
     GIT_SHALLOW TRUE
     FIND_PACKAGE_ARGS
 )
+FetchContent_MakeAvailable(raygui)
 
-add_executable(verlet verlet.cpp)
-target_include_directories(verlet PRIVATE ${raygui_SOURCE_DIR}/src)
-target_link_libraries(verlet PRIVATE Kokkos::kokkos raylib)
+add_executable(verlet-solver verlet.cpp)
+target_include_directories(verlet-solver SYSTEM PRIVATE ${raygui_SOURCE_DIR}/src)
+target_link_libraries(verlet-solver PRIVATE Kokkos::kokkos raylib)
