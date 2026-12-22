@@ -43,14 +43,12 @@ void build_grid(Kokkos::View<float*[2]> cur_pos, Kokkos::View<int*> cell_offsets
         int cell_index = to_grid(cur_pos(i, 0), cur_pos(i, 1), cell_size, columns, rows);
         int sorted_index = Kokkos::atomic_sub_fetch(&cell_offsets(cell_index), 1);
         sorted_particles(sorted_index) = i;
-    );
+    });
 }
 
 
 //Integration function for the applicaiton of physical forces upon the particles
-void integrate(Kokkos::View<float*[2]> cur_pos, Kokkos::View<float*[2]> old_pos, int N, float gravity) {
-
-    const float dt = 1.0f / 60.0f; //Timestep 
+void integrate(Kokkos::View<float*[2]> cur_pos, Kokkos::View<float*[2]> old_pos, int N, float gravity, float dt) {
 
     //Kernel
     Kokkos::parallel_for("integrate", N, KOKKOS_LAMBDA(const int i) {
@@ -172,10 +170,13 @@ int main(int argc, char* argv[]) {
     int screenHeight = 800;
     float radius = 5;
 
+    const int substeps = 8;
+    const float dt = (1.0f / 60.0f) / substeps;
+
     float startX = 0.0f;
     float startY = 500.0f;
-    float xMom = 5.0f;
-    float yMom = 0.0f;
+    float xMom = 5.0f / substeps;
+    float yMom = 0.0f / substeps;
     int spacing = 10;
     int particlesPerRow = 125; 
 
@@ -218,9 +219,11 @@ int main(int argc, char* argv[]) {
     while (!WindowShouldClose()) {
 
         //Physics
-        integrate(cur_pos, old_pos, N, gravity);
-        solve_boundaries(cur_pos, old_pos, N, screenWidth, screenHeight, radius);
-        solve_collisions(cur_pos, old_pos, N, radius);
+        for (int i = 0; i < substeps; i++){
+            integrate(cur_pos, old_pos, N, gravity, dt);
+            solve_boundaries(cur_pos, old_pos, N, screenWidth, screenHeight, radius);
+            solve_collisions(cur_pos, old_pos, N, radius);
+        }
 
         //Wait for physics
         Kokkos::fence(); 
