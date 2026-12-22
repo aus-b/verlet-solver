@@ -1,5 +1,0 @@
-/home/austin/projects/verlet-solver/build/openmp/CMakeFiles/verlet-solver.dir
-/home/austin/projects/verlet-solver/build/openmp/CMakeFiles/package.dir
-/home/austin/projects/verlet-solver/build/openmp/CMakeFiles/package_source.dir
-/home/austin/projects/verlet-solver/build/openmp/CMakeFiles/edit_cache.dir
-/home/austin/projects/verlet-solver/build/openmp/CMakeFiles/rebuild_cache.dir

@@ -1,1 +1,0 @@
-/usr/sbin/c++ -O3 -DNDEBUG -DKOKKOS_DEPENDENCE -Wl,--dependency-file=CMakeFiles/verlet.dir/link.d CMakeFiles/verlet.dir/verlet.cpp.o -o verlet  /usr/lib/libraylib.so.6.2.0 /usr/lib/libkokkoscontainers.so.5.2.2 /usr/lib/libkokkosalgorithms.a /usr/lib/libkokkossimd.a /usr/lib/libkokkoscore.so.5.2.2 /usr/lib/libhwloc.so -ldl -lm

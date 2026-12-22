@@ -1,3 +1,0 @@
-/home/austin/projects/verlet-solver/build/openmp/_deps/raygui-subbuild/CMakeFiles/raygui-populate.dir
-/home/austin/projects/verlet-solver/build/openmp/_deps/raygui-subbuild/CMakeFiles/edit_cache.dir
-/home/austin/projects/verlet-solver/build/openmp/_deps/raygui-subbuild/CMakeFiles/rebuild_cache.dir

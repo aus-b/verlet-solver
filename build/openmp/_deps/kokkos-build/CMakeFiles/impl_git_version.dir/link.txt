@@ -1,2 +1,0 @@
-/usr/sbin/ar qc libimpl_git_version.a CMakeFiles/impl_git_version.dir/__/__/generated/Kokkos_Version_Info.cpp.o
-/usr/sbin/ranlib libimpl_git_version.a
