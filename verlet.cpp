@@ -6,6 +6,47 @@
 #define RAYGUI_IMPLEMENTATION
 #include "raygui.h"
 
+
+KOKKOS_INLINE_FUNCTION
+int to_grid(float x, float y, float cell_size, int columns, int rows) {
+    int gx = x / cell_size;
+    int gy = y / cell_size;
+
+    gx = Kokkos::clamp(gx, 0, columns - 1);
+    gy = Kokkos::clamp(gy, 0, rows - 1);
+
+    return gx + gy * columns;
+}
+
+void build_grid(Kokkos::View<float*[2]> cur_pos, Kokkos::View<int*> cell_offsets, Kokkos::View<int*> sorted_particles, int cell_count, float cell_size, int columns, int rows, int N) {
+
+    Kokkos::deep_copy(cell_offsets, 0);
+
+    Kokkos::parallel_for("increment_offsets", N, KOKKOS_LAMBDA(const int i) {
+        int cell_index = to_grid(cur_pos(i, 0), cur_pos(i, 1), cell_size, columns, rows);
+        Kokkos::atomic_inc(&cell_offsets(cell_index));
+    });
+
+
+    Kokkos::parallel_scan("prefix_sum", cell_count, KOKKOS_LAMBDA(const int c, int& running_sum, const bool is_final) {
+            running_sum += cell_offsets(c);
+            if (is_final) {
+                cell_offsets(c) = running_sum;
+                if (c == cell_count - 1) {
+                    cell_offsets(cell_count) = running_sum;
+                }
+            } 
+        }
+
+);
+    Kokkos::parallel_for("step_4", N, KOKKOS_LAMBDA(const int i) {
+        int cell_index = to_grid(cur_pos(i, 0), cur_pos(i, 1), cell_size, columns, rows);
+        int sorted_index = Kokkos::atomic_sub_fetch(&cell_offsets(cell_index), 1);
+        sorted_particles(sorted_index) = i;
+    );
+}
+
+
 //Integration function for the applicaiton of physical forces upon the particles
 void integrate(Kokkos::View<float*[2]> cur_pos, Kokkos::View<float*[2]> old_pos, int N, float gravity) {
 
@@ -128,7 +169,7 @@ int main(int argc, char* argv[]) {
     
     int N = 500; //Number of paricles
     int screenWidth = 800;
-    int screenHeight = 600;
+    int screenHeight = 800;
     float radius = 5;
 
     float startX = 0.0f;
@@ -139,6 +180,17 @@ int main(int argc, char* argv[]) {
     int particlesPerRow = 125; 
 
     float gravity = -200.0f;
+
+    //Uniform Grid Stuff
+    float cell_size = radius * 2;
+
+    int rows = ceil(screenHeight / cell_size);
+    int columns = ceil(screenWidth / cell_size);
+
+    int cell_count = rows * columns;
+
+    Kokkos::View<int*> cell_offsets("cell_offsets", cell_count + 1);
+    Kokkos::View<int*> sorted_particles("sorted_particles", N);
 
 
     //Structure of Arrays
