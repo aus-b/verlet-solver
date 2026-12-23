@@ -224,7 +224,9 @@ int main(int argc, char* argv[]) {
     float yMom = 0.0f / substeps;
     int particlesPerRow = 35; 
 
-    float gravity = -200.0f;
+    const float gravity_presets[5] = { -1000.0f, -250.0f, 0.0f, 250.0f, 1000.0f };
+    int gravity_mode = 1;
+    float gravity = gravity_presets[gravity_mode];
 
     //Uniform Grid Stuff
 
@@ -315,8 +317,15 @@ int main(int argc, char* argv[]) {
         //GUI
         GuiLabel((Rectangle){ 15, 20, 65, 20 }, "Collisions");
         GuiToggleGroup((Rectangle){ 80, 20, 60, 20 }, "Optimized;Naive", &collision_mode);
-        GuiSliderBar((Rectangle){ 80, 50, 120, 20 }, "Gravity", TextFormat("%.1f", gravity), &gravity, -1000.0f, 1000.0f);
+
+        GuiLabel((Rectangle){ 15, 50, 65, 20 }, "Gravity");
+        GuiToggleGroup((Rectangle){ 80, 50, 24, 20 }, " ; ; ; ; ", &gravity_mode);
+        gravity = gravity_presets[gravity_mode];
+
         // GuiSliderBar((Rectangle){ 80, 80, 120, 20 }, "Radius", TextFormat("%.1f", radius),&radius, 2.0f, 10.0f);
+        //
+
+        DrawFPS(screenWidth - 75, screenHeight - 800);
 
         EndDrawing();
     }
