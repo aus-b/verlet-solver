@@ -19,6 +19,40 @@ int to_grid(float x, float y, float cell_size, int columns, int rows) {
     return gx + gy * columns;
 }
 
+KOKKOS_INLINE_FUNCTION
+void resolve_pair(float& i_cx, float& i_cy, float& i_ox, float& i_oy, float j_cx, float j_cy, float j_ox, float j_oy, float radius) {
+    float dx = i_cx - j_cx;
+    float dy = i_cy - j_cy;
+
+    float dist_sq = (dx * dx) + (dy * dy);
+    float min_dist = 2.0f * radius;
+
+    if (dist_sq < (min_dist * min_dist) && dist_sq > 1e-8f) {
+        float dist = Kokkos::sqrt(dist_sq);
+        float nx = dx / dist;
+        float ny = dy / dist;
+
+        float rvx = (i_cx - i_ox) - (j_cx - j_ox);
+        float rvy = (i_cy - i_oy) - (j_cy - j_oy);
+        float v_along_normal = (rvx * nx) + (rvy * ny);
+
+        float overlap = min_dist - dist;
+        float push_x = 0.5f * overlap * nx;
+        float push_y = 0.5f * overlap * ny;
+
+        i_cx += push_x;
+        i_cy += push_y;
+        i_ox += push_x;
+        i_oy += push_y;
+
+        if (v_along_normal < 0.0f) {
+            i_ox += (v_along_normal * nx);
+            i_oy += (v_along_normal * ny);
+        }
+    }
+}
+
+
 void build_grid(Kokkos::View<float*[2]> cur_pos, Kokkos::View<float*[2]> old_pos, Kokkos::View<int*> cell_offsets, Kokkos::View<float*[2]> cur_pos_sorted, Kokkos::View<float*[2]> old_pos_sorted, int cell_count, float cell_size, int columns, int rows, int N) {
 
     Kokkos::deep_copy(cell_offsets, 0);
@@ -77,7 +111,8 @@ void integrate(Kokkos::View<float*[2]> cur_pos, Kokkos::View<float*[2]> old_pos,
 }
 
 void naive_solve_collisions(Kokkos::View<float*[2]> cur_pos, Kokkos::View<float*[2]> old_pos, int N, float radius) {
-    Kokkos::parallel_for("collisions", N, KOKKOS_LAMBDA(const int i) {
+
+    Kokkos::parallel_for("naive_collisions", N, KOKKOS_LAMBDA(const int i) {
         float i_cx = cur_pos(i, 0);
         float i_cy = cur_pos(i, 1);
         float i_ox = old_pos(i, 0);
@@ -85,48 +120,50 @@ void naive_solve_collisions(Kokkos::View<float*[2]> cur_pos, Kokkos::View<float*
 
         for (int j = 0; j < N; ++j) {
             if (i == j) continue;
-
-            float j_cx = cur_pos(j, 0);
-            float j_cy = cur_pos(j, 1);
-            float j_ox = old_pos(j, 0);
-            float j_oy = old_pos(j, 1);
-
-            float dx = i_cx - j_cx;
-            float dy = i_cy - j_cy;
-
-            float dist_sq = (dx * dx) + (dy * dy);
-            float min_dist = 2.0f * radius;
-
-            if (dist_sq < (min_dist * min_dist)) {
-                float dist = sqrt(dist_sq);
-                float nx = dx / dist;
-                float ny = dy / dist;
-
-                float rvx = (i_cx - i_ox) - (j_cx - j_ox);
-                float rvy = (i_cy - i_oy) - (j_cy - j_oy);
-                float v_along_normal = (rvx * nx) + (rvy * ny);
-
-                float overlap = min_dist - dist;
-                float push_x = 0.5f * overlap * nx;
-                float push_y = 0.5f * overlap * ny;
-
-                i_cx += push_x;
-                i_cy += push_y;
-
-                i_ox += push_x;
-                i_oy += push_y;
-
-                if (v_along_normal < 0.0f) {
-                    i_ox += (v_along_normal * nx);
-                    i_oy += (v_along_normal * ny);
-                }
-            }
+            resolve_pair(i_cx, i_cy, i_ox, i_oy,cur_pos(j, 0), cur_pos(j, 1), old_pos(j, 0), old_pos(j, 1), radius);
         }
 
         cur_pos(i, 0) = i_cx;
         cur_pos(i, 1) = i_cy;
         old_pos(i, 0) = i_ox;
         old_pos(i, 1) = i_oy;
+    });
+}
+
+void optimal_solve_collisions(Kokkos::View<float*[2]> cur_pos, Kokkos::View<float*[2]> old_pos, Kokkos::View<float*[2]> cur_pos_out, Kokkos::View<float*[2]> old_pos_out, Kokkos::View<int*> cell_offsets, int N, float radius, float cell_size, int columns, int rows) {
+
+    Kokkos::parallel_for("optimal_collisions", N, KOKKOS_LAMBDA(const int i) {
+        float i_cx = cur_pos(i, 0);
+        float i_cy = cur_pos(i, 1);
+        float i_ox = old_pos(i, 0);
+        float i_oy = old_pos(i, 1);
+
+        int gx = Kokkos::clamp(static_cast<int>(i_cx / cell_size), 0, columns - 1);
+        int gy = Kokkos::clamp(static_cast<int>(i_cy / cell_size), 0, rows - 1);
+
+        for (int dy = -1; dy <= 1; ++dy) {
+            int ny = gy + dy;
+            if (ny < 0 || ny >= rows) continue;
+
+            for (int dx = -1; dx <= 1; ++dx) {
+                int nx = gx + dx;
+                if (nx < 0 || nx >= columns) continue;
+
+                int neighbor_cell = nx + ny * columns;
+                int start = cell_offsets(neighbor_cell);
+                int end = cell_offsets(neighbor_cell + 1);
+
+                for (int j = start; j < end; ++j) {
+                    if (i == j) continue;
+                    resolve_pair(i_cx, i_cy, i_ox, i_oy, cur_pos(j, 0), cur_pos(j, 1), old_pos(j, 0), old_pos(j, 1), radius);
+                }
+            }
+        }
+
+        cur_pos_out(i, 0) = i_cx;
+        cur_pos_out(i, 1) = i_cy;
+        old_pos_out(i, 0) = i_ox;
+        old_pos_out(i, 1) = i_oy;
     });
 }
 
@@ -172,7 +209,7 @@ int main(int argc, char* argv[]) {
     int N = 500; //Number of paricles
     int screenWidth = 800;
     int screenHeight = 800;
-    float radius = 5;
+    float radius = 2;
 
     const int substeps = 8;
     const float dt = (1.0f / 60.0f) / substeps;
@@ -187,16 +224,9 @@ int main(int argc, char* argv[]) {
     float gravity = -200.0f;
 
     //Uniform Grid Stuff
-    
-    bool naive_mode = true;
-    float cell_size = radius * 2;
 
-    int rows = ceil(screenHeight / cell_size);
-    int columns = ceil(screenWidth / cell_size);
+    int collision_mode = 0; // 1 = optimized, 0 = naive
 
-    int cell_count = rows * columns;
-
-    Kokkos::View<int*> cell_offsets("cell_offsets", cell_count + 1);
     Kokkos::View<float*[2]> cur_pos_sorted("cur_pos_sorted", N);
     Kokkos::View<float*[2]> old_pos_sorted("old_pos_sorted", N);
 
@@ -226,10 +256,17 @@ int main(int argc, char* argv[]) {
 
         //Physics
         for (int i = 0; i < substeps; i++) {
+
+            float cell_size = radius * 2;
+            int rows = ceil(screenHeight / cell_size);
+            int columns = ceil(screenWidth / cell_size);
+            int cell_count = rows * columns;
+            Kokkos::View<int*> cell_offsets("cell_offsets", cell_count + 1);
+
             integrate(cur_pos, old_pos, N, gravity, dt);
             solve_boundaries(cur_pos, old_pos, N, screenWidth, screenHeight, radius);
 
-            if (naive_mode) {
+            if (collision_mode) {
                 naive_solve_collisions(cur_pos, old_pos, N, radius);
             } else {
                 build_grid(cur_pos, old_pos, cell_offsets, cur_pos_sorted, old_pos_sorted, cell_count, cell_size, columns, rows, N);
@@ -237,7 +274,10 @@ int main(int argc, char* argv[]) {
                 std::swap(cur_pos, cur_pos_sorted);
                 std::swap(old_pos, old_pos_sorted);
 
-                // solve_collisions(cur_pos, old_pos, cell_offsets, N, radius, cell_size, columns, rows);
+                optimal_solve_collisions(cur_pos, old_pos, cur_pos_sorted, old_pos_sorted, cell_offsets, N, radius, cell_size, columns, rows);
+
+                std::swap(cur_pos, cur_pos_sorted);
+                std::swap(old_pos, old_pos_sorted);            
             }
         }
 
@@ -257,12 +297,14 @@ int main(int argc, char* argv[]) {
         }
 
         //GUI
-        GuiSliderBar((Rectangle){ 80, 20, 120, 20 }, "Gravity", TextFormat("%.1f", gravity), &gravity, -1000.0f, 1000.0f);
-        GuiSliderBar((Rectangle){ 80, 50, 120, 20 }, "Radius", TextFormat("%.1f", radius), &radius, 1.0f, 50.0f);
+        GuiLabel((Rectangle){ 15, 20, 65, 20 }, "Collisions");
+        GuiToggleGroup((Rectangle){ 80, 20, 60, 20 }, "Optimized;Naive", &collision_mode);
+        GuiSliderBar((Rectangle){ 80, 50, 120, 20 }, "Gravity", TextFormat("%.1f", gravity), &gravity, -1000.0f, 1000.0f);
+        GuiSliderBar((Rectangle){ 80, 80, 120, 20 }, "Radius", TextFormat("%.1f", radius),&radius, 1.0f, 50.0f);
 
         EndDrawing();
     }
 
     CloseWindow();
     return 0;
-}
+} 
