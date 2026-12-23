@@ -2,6 +2,7 @@
 #include <iostream>
 #include <raylib.h>
 #include <stdio.h>
+#include <utility>
 
 #define RAYGUI_IMPLEMENTATION
 #include "raygui.h"
@@ -18,7 +19,7 @@ int to_grid(float x, float y, float cell_size, int columns, int rows) {
     return gx + gy * columns;
 }
 
-void build_grid(Kokkos::View<float*[2]> cur_pos, Kokkos::View<int*> cell_offsets, Kokkos::View<int*> sorted_particles, int cell_count, float cell_size, int columns, int rows, int N) {
+void build_grid(Kokkos::View<float*[2]> cur_pos, Kokkos::View<float*[2]> old_pos, Kokkos::View<int*> cell_offsets, Kokkos::View<float*[2]> cur_pos_sorted, Kokkos::View<float*[2]> old_pos_sorted, int cell_count, float cell_size, int columns, int rows, int N) {
 
     Kokkos::deep_copy(cell_offsets, 0);
 
@@ -39,10 +40,13 @@ void build_grid(Kokkos::View<float*[2]> cur_pos, Kokkos::View<int*> cell_offsets
         }
 
 );
-    Kokkos::parallel_for("step_4", N, KOKKOS_LAMBDA(const int i) {
+    Kokkos::parallel_for("physical_sort", N, KOKKOS_LAMBDA(const int i) {
         int cell_index = to_grid(cur_pos(i, 0), cur_pos(i, 1), cell_size, columns, rows);
         int sorted_index = Kokkos::atomic_sub_fetch(&cell_offsets(cell_index), 1);
-        sorted_particles(sorted_index) = i;
+        cur_pos_sorted(sorted_index, 0) = cur_pos(i, 0);
+        cur_pos_sorted(sorted_index, 1) = cur_pos(i, 1);
+        old_pos_sorted(sorted_index, 0) = old_pos(i, 0);
+        old_pos_sorted(sorted_index, 1) = old_pos(i, 1);
     });
 }
 
@@ -72,7 +76,7 @@ void integrate(Kokkos::View<float*[2]> cur_pos, Kokkos::View<float*[2]> old_pos,
     });
 }
 
-void solve_collisions(Kokkos::View<float*[2]> cur_pos, Kokkos::View<float*[2]> old_pos, int N, float radius) {
+void naive_solve_collisions(Kokkos::View<float*[2]> cur_pos, Kokkos::View<float*[2]> old_pos, int N, float radius) {
     Kokkos::parallel_for("collisions", N, KOKKOS_LAMBDA(const int i) {
         float i_cx = cur_pos(i, 0);
         float i_cy = cur_pos(i, 1);
@@ -183,6 +187,8 @@ int main(int argc, char* argv[]) {
     float gravity = -200.0f;
 
     //Uniform Grid Stuff
+    
+    bool naive_mode = true;
     float cell_size = radius * 2;
 
     int rows = ceil(screenHeight / cell_size);
@@ -191,8 +197,8 @@ int main(int argc, char* argv[]) {
     int cell_count = rows * columns;
 
     Kokkos::View<int*> cell_offsets("cell_offsets", cell_count + 1);
-    Kokkos::View<int*> sorted_particles("sorted_particles", N);
-
+    Kokkos::View<float*[2]> cur_pos_sorted("cur_pos_sorted", N);
+    Kokkos::View<float*[2]> old_pos_sorted("old_pos_sorted", N);
 
     //Structure of Arrays
     Kokkos::View<float*[2]> cur_pos("current_positions", N);
@@ -219,10 +225,20 @@ int main(int argc, char* argv[]) {
     while (!WindowShouldClose()) {
 
         //Physics
-        for (int i = 0; i < substeps; i++){
+        for (int i = 0; i < substeps; i++) {
             integrate(cur_pos, old_pos, N, gravity, dt);
             solve_boundaries(cur_pos, old_pos, N, screenWidth, screenHeight, radius);
-            solve_collisions(cur_pos, old_pos, N, radius);
+
+            if (naive_mode) {
+                naive_solve_collisions(cur_pos, old_pos, N, radius);
+            } else {
+                build_grid(cur_pos, old_pos, cell_offsets, cur_pos_sorted, old_pos_sorted, cell_count, cell_size, columns, rows, N);
+
+                std::swap(cur_pos, cur_pos_sorted);
+                std::swap(old_pos, old_pos_sorted);
+
+                // solve_collisions(cur_pos, old_pos, cell_offsets, N, radius, cell_size, columns, rows);
+            }
         }
 
         //Wait for physics
