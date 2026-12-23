@@ -46,8 +46,10 @@ void resolve_pair(float i_cx, float i_cy, float i_ox, float i_oy, float j_cx, fl
         doy += push_y;
 
         if (v_along_normal < 0.0f) {
-            dox += (v_along_normal * nx);
-            doy += (v_along_normal * ny);
+            const float restitution = 0.2f;
+            float impulse = 0.5f * (1.0f + restitution) * v_along_normal;
+            dox += impulse * nx;
+            doy += impulse * ny;
         }
     }
 }
@@ -209,20 +211,24 @@ void solve_boundaries(Kokkos::View<float*[2]> cur_pos, Kokkos::View<float*[2]> o
 int main(int argc, char* argv[]) {
     Kokkos::ScopeGuard kokkos(argc, argv);
     
-    int N = 1000; //Number of paricles
+    int N = 10000; //Number of paricles
     int screenWidth = 1000;
     int screenHeight = 800;
     float radius = 3;
-    int spacing = 10;
 
     const int substeps = 8;
     const float dt = (1.0f / 60.0f) / substeps;
 
-    float startX = 0.0f;
-    float startY = 700.0f;
+    float margin = radius * 2.0f;
+    float spacing = 1.0f;
+    float step = (radius * 2.0f) + spacing;
+
+    int particlesPerRow = (screenWidth - 2.0f * margin) / step;
+    float startX = margin;
+    float startY = screenHeight - margin;
+
     float xMom = 5.0f / substeps;
     float yMom = 0.0f / substeps;
-    int particlesPerRow = 35; 
 
     const float gravity_presets[5] = { -1000.0f, -250.0f, 0.0f, 250.0f, 1000.0f };
     int gravity_mode = 1;
@@ -248,8 +254,8 @@ int main(int argc, char* argv[]) {
 
     //Initialize particles
     Kokkos::parallel_for("init_particles", N, KOKKOS_LAMBDA(const int i) {
-        cur_pos(i, 0) = startX + (((i % particlesPerRow) + 1) * ((radius * 2) + spacing)); 
-        cur_pos(i, 1) = startY - ((i / particlesPerRow) * ((radius * 2) + spacing));
+        cur_pos(i, 0) = startX + ((i % particlesPerRow) * step);
+        cur_pos(i, 1) = startY - ((i / particlesPerRow) * step);
         old_pos(i, 0) = cur_pos(i, 0) - xMom;
         old_pos(i, 1) = cur_pos(i, 1) - yMom;
     });
@@ -311,7 +317,7 @@ int main(int argc, char* argv[]) {
 
         //Particles
         for (int i = 0; i < N; i++) {
-            DrawCircle(h_cur_pos(i, 0), screenHeight - h_cur_pos(i, 1), radius, RED);
+            DrawRectangle(h_cur_pos(i, 0) - radius, screenHeight - h_cur_pos(i, 1) - radius, radius * 2, radius * 2, RED);
         }
 
         //GUI
