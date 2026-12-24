@@ -39,6 +39,20 @@ void resolve_pair(float i_cx, float i_cy, float j_cx, float j_cy, float radius,
   }
 }
 
+KOKKOS_INLINE_FUNCTION
+Color get_color(float cx, float cy, float ox, float oy, float max_speed) {
+  float vx = cx - ox;
+  float vy = cy - oy;
+  float speed = sqrtf(vx * vx + vy * vy);
+
+  float t = speed / max_speed;
+  if (t > 1.0f)
+    t = 1.0f;
+
+  float hue = (1.0f - t) * 240.0f;
+  return ColorFromHSV(hue, 0.9f, 0.95f);
+}
+
 void build_grid(Kokkos::View<float *[2]> cur_pos,
                 Kokkos::View<float *[2]> old_pos,
                 Kokkos::View<int *> cell_offsets,
@@ -216,10 +230,10 @@ void solve_boundaries(Kokkos::View<float *[2]> cur_pos,
 int main(int argc, char *argv[]) {
   Kokkos::ScopeGuard kokkos(argc, argv);
 
-  int N = 13000; // Number of paricles
+  int N = 30000; // Number of paricles
   int screenWidth = 1000;
   int screenHeight = 800;
-  float radius = 3;
+  float radius = 2;
 
   const int substeps = 8;
   const float dt = (1.0f / 60.0f) / substeps;
@@ -238,6 +252,9 @@ int main(int argc, char *argv[]) {
   const float gravity_presets[5] = {-1000.0f, -250.0f, 0.0f, 250.0f, 1000.0f};
   int gravity_mode = 1;
   float gravity = gravity_presets[gravity_mode];
+
+  bool speed_coloring = true;
+  const float max_speed = 1.0f;
 
   // Uniform Grid Stuff
 
@@ -271,6 +288,7 @@ int main(int argc, char *argv[]) {
 
   // Mirror position array in CPU
   auto h_cur_pos = Kokkos::create_mirror_view(cur_pos);
+  auto h_old_pos = Kokkos::create_mirror_view(old_pos);
 
   // Init Raylib
   InitWindow(screenWidth, screenHeight, "Kokkos Verlet Engine");
@@ -313,18 +331,24 @@ int main(int argc, char *argv[]) {
 
     // Copy GPU array to CPU
     Kokkos::deep_copy(h_cur_pos, cur_pos);
+    Kokkos::deep_copy(h_old_pos, old_pos);
 
     // Rendering
     BeginDrawing();
     ClearBackground(RAYWHITE);
 
     // Particles
+
     for (int i = 0; i < N; i++) {
+      Color c = speed_coloring
+                    ? get_color(h_cur_pos(i, 0), h_cur_pos(i, 1),
+                                h_old_pos(i, 0), h_old_pos(i, 1), max_speed)
+                    : BLUE;
+
       DrawRectangle(h_cur_pos(i, 0) - radius,
                     screenHeight - h_cur_pos(i, 1) - radius, radius * 2,
-                    radius * 2, BLUE);
+                    radius * 2, c);
     }
-
     // GUI
     GuiLabel((Rectangle){15, 20, 65, 20}, "Collisions");
     GuiToggleGroup((Rectangle){80, 20, 60, 20}, "Optimized;Naive",
@@ -333,6 +357,9 @@ int main(int argc, char *argv[]) {
     GuiLabel((Rectangle){15, 50, 65, 20}, "Gravity");
     GuiToggleGroup((Rectangle){80, 50, 24, 20}, " ; ; ; ; ", &gravity_mode);
     gravity = gravity_presets[gravity_mode];
+
+    GuiCheckBox((Rectangle){15, 80, 20, 20}, "Speed Based Color",
+                &speed_coloring);
 
     // GuiSliderBar((Rectangle){ 80, 80, 120, 20 }, "Radius", TextFormat("%.1f",
     // radius),&radius, 2.0f, 10.0f);
